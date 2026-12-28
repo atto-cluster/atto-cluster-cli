@@ -1,0 +1,33 @@
+// atto-cluster-cli: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace cluster_cli;
+
+// Positive: exit codes are distinct and stable — success is 0, every
+// failure class has its own non-zero code.
+pub fnc exit_ok(int code) -> bool {
+  return code == 0;
+}
+
+// Negative: unknown configuration keys fail before any command runs.
+// Configuration is validated first; nothing executes on a bad config.
+pub fnc config_valid(int unknown_keys) -> bool {
+  return unknown_keys == 0;
+}
+
+// Positive: nothing destructive happens without confirmation.
+pub fnc destructive_allowed(int confirmed) -> bool {
+  return confirmed == 1;
+}
+
+// Negative: a partial failure never reports OK — the worst outcome in a
+// batch is the batch outcome.
+pub fnc batch_outcome(int outcome_a, int outcome_b) -> int {
+  if outcome_a > outcome_b; do return outcome_a; fi
+  return outcome_b;
+}
