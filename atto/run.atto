@@ -1,0 +1,41 @@
+import exit_ok from "./cluster_cli.atto";
+import config_valid from "./cluster_cli.atto";
+import destructive_allowed from "./cluster_cli.atto";
+import batch_outcome from "./cluster_cli.atto";
+
+pub fnc b1(): int {
+  if exit_ok(0) { return 1; }
+  return 0;
+}
+pub fnc b2(): int {
+  if exit_ok(1) { return 0; }
+  return 2;
+}
+pub fnc b3(): int {
+  if config_valid(0) { return 4; }
+  return 0;
+}
+pub fnc b4(): int {
+  if config_valid(2) { return 0; }
+  return 8;
+}
+pub fnc b5(): int {
+  if destructive_allowed(1) { return 16; }
+  return 0;
+}
+pub fnc b6(): int {
+  if destructive_allowed(0) { return 0; }
+  return 32;
+}
+pub fnc b7(): int {
+  if batch_outcome(3, 5) == 5 { return 64; }
+  return 0;
+}
+pub fnc b8(): int {
+  if batch_outcome(3, 5) == 3 { return 0; }
+  return 128;
+}
+
+pub fnc main(): int {
+  return b1() + b2() + b3() + b4() + b5() + b6() + b7() + b8();
+}
